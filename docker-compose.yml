@@ -1,0 +1,11 @@
+services:
+  speedtest:
+    build: .
+    image: speedtest-web-go:latest
+    container_name: speedtest-cli
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+    - ./speedtest_cookies.txt:/data/speedtest_cookies.txt:ro
+    stdin_open: true
+    tty: true
